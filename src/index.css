@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0284C7;
+  --color-secondary: #DC2626;
+  --color-dark: #1E293B;
+  --color-background: #F0F9FF;
+  
+  --font-lilita: "Lilita One", sans-serif;
+  --font-fredoka: "Fredoka", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-dark);
+    font-family: var(--font-inter);
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  /* Soccer Field Grid background pattern */
+  .bg-soccer-field {
+    background-color: #f0f9ff;
+    background-image: 
+      linear-gradient(rgba(2, 132, 199, 0.05) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(2, 132, 199, 0.05) 2px, transparent 2px);
+    background-size: 40px 40px;
+    position: relative;
+  }
+
+  .bg-soccer-field::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.03) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Marine Wave Pattern */
+  .bg-wave-pattern {
+    background-image: radial-gradient(circle at 100% 150%, transparent 24%, #e0f2fe 24%, #e0f2fe 28%, transparent 28%, transparent),
+                      radial-gradient(circle at 0% 150%, transparent 24%, #e0f2fe 24%, #e0f2fe 28%, transparent 28%, transparent);
+    background-size: 20px 20px;
+  }
+
+  /* Glassmorphism card effects */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(2, 132, 199, 0.15);
+  }
+
+  .glass-card-dark {
+    background: rgba(30, 41, 59, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Text strokes for soccer jersey look */
+  .text-jersey-stroke {
+    -webkit-text-stroke: 1.5px #ffffff;
+    text-shadow: 3px 3px 0px #DC2626;
+  }
+
+  .text-jersey-stroke-blue {
+    -webkit-text-stroke: 1.5px #ffffff;
+    text-shadow: 3px 3px 0px #0284C7;
+  }
+
+  /* Custom scratch card overlay style */
+  .scratch-container {
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Custom animated borders */
+  .animated-border {
+    position: relative;
+    border-radius: 1rem;
+    background: linear-gradient(to right, #0284C7, #DC2626);
+    padding: 3px;
+  }
+
+  .animated-border-inner {
+    background: white;
+    border-radius: calc(1rem - 3px);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f0f9ff;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #0284C7;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #025a87;
+  }
+}
